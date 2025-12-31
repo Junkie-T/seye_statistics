@@ -19,7 +19,9 @@ public class NetGraphDirectoryTableRepository extends TableCSVRepository{
 			File directory = file.getParentFile();
 			String [] str = new String[2];
 			try {
-				str[0] = Integer.toString(Files.getLastModifiedTime(file.toPath()).hashCode());
+				BasicFileAttributes attrs = Files.readAttributes(file.toPath(), BasicFileAttributes.class);
+    			FileTime time = attrs.creationTime();
+				str[0] = Integer.toString(time.hashCode());
 			} catch (IOException e) {
 				e.printStackTrace();
 			}

@@ -36,7 +36,9 @@ public class StatsApplicationService {
 				List<TRecord> recs = ntable.select(1,grouprec.FIELDS[2]);
 				if(recs.size() == 0)
 					continue;
-				group_dir.get(groupid).add(recs.get(0).FIELDS[0]);
+				for(TRecord rr : recs){
+					group_dir.get(groupid).add(rr.FIELDS[0]);
+				}
 			}
 		}
 		return group_dir;
